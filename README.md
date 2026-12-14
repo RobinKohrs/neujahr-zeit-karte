@@ -37,16 +37,30 @@ Die Anmerkung unter der Karte nennt, wo zuletzt Mitternacht war und wo als Näch
 
 ## Testen
 
-Einmal so tun, als wäre es eine andere Uhrzeit (in UTC):
+Probelauf vor Silvester: Die Action tut so, als wäre heute der 31. Dezember. Die Uhr läuft normal, nur das Datum springt. Wer um 10.30 Uhr startet, sieht um 11 Uhr Kiribati ins Jahr 2027 wechseln. Der Probelauf endet am nächsten Tag um 13.05 Uhr, abbrechen geht jederzeit.
 
 ```bash
-gh workflow run silvester.yaml --repo RobinKohrs/neujahr-zeit-karte -f test_uhrzeit="2026-12-31 18:20"
+gh workflow run silvester.yaml --repo RobinKohrs/neujahr-zeit-karte -f probe=true
 ```
 
-Danach den echten Stand wiederherstellen: dasselbe mit der aktuellen Uhrzeit. Lokal geht es ohne GitHub:
+```bash
+gh run cancel --repo RobinKohrs/neujahr-zeit-karte $(gh run list --repo RobinKohrs/neujahr-zeit-karte --workflow silvester.yaml --limit 1 --json databaseId -q '.[0].databaseId')
+```
+
+Danach steht im Chart der Stand des Probelaufs. Vor dem Veröffentlichen den echten Stand zurückholen:
+
+```bash
+DW_KEY=$(cat ~/.ssh/datawrapper_dst) CHART_ID=LFsIF Rscript aktualisieren.R
+```
+
+Lokal geht es ohne GitHub, mit einer festen Uhrzeit (UTC) oder um Tage vorgestellt:
 
 ```bash
 SILVESTER_JETZT="2026-12-31 18:20" Rscript analysis/03_status.R
+```
+
+```bash
+SILVESTER_TAGE_VOR=17 Rscript analysis/03_status.R
 ```
 
 ## Einrichtung

@@ -5,6 +5,7 @@
 #
 # Starten mit: Rscript analysis/03_status.R
 # Andere Uhrzeit (UTC): SILVESTER_JETZT="2026-12-31 18:20" Rscript analysis/03_status.R
+# Heute so tun, als wäre Silvester: SILVESTER_TAGE_VOR=17 Rscript analysis/03_status.R
 
 # Lesen ----
 
@@ -20,6 +21,11 @@ gruppen <- read.csv("output/gruppen.csv", encoding = "UTF-8")
 jetzt <- Sys.time()
 if (nzchar(Sys.getenv("SILVESTER_JETZT"))) {
   jetzt <- as.POSIXct(Sys.getenv("SILVESTER_JETZT"), tz = "UTC")
+}
+
+# Probelauf vor Silvester: Die Uhr läuft normal, nur um so viele Tage vorgestellt
+if (nzchar(Sys.getenv("SILVESTER_TAGE_VOR"))) {
+  jetzt <- jetzt + as.numeric(Sys.getenv("SILVESTER_TAGE_VOR")) * 24 * 60 * 60
 }
 
 minuten_seit <- function(mitternacht_utc) {

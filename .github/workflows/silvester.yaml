@@ -3,10 +3,10 @@ name: Silvester live
 on:
   workflow_dispatch:
     inputs:
-      test_uhrzeit:
-        description: 'Nur zum Testen: so tun, als wäre es diese Uhrzeit in UTC (z. B. 2026-12-31 18:20). Leer lassen für den echten Lauf.'
-        required: false
-        default: ''
+      probe:
+        description: 'Probelauf: so tun, als wäre heute Silvester. Die Uhr läuft normal, nur das Datum springt auf den 31. Dezember.'
+        type: boolean
+        default: false
   schedule:
     # Sicherheitsnetz, falls niemand von Hand startet: 31.12., 4.17 Uhr Wiener
     # Zeit. GitHub startet geplante Läufe oft Stunden zu spät, darum lieber
@@ -30,20 +30,28 @@ env:
   LC_ALL: C.UTF-8
 
 jobs:
-  test:
-    if: inputs.test_uhrzeit != ''
+  uhr:
     runs-on: ubuntu-latest
+    outputs:
+      tage_vor: ${{ steps.rechnen.outputs.tage_vor }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: r-lib/actions/setup-r@v2
-      - name: Einmal mit der Testuhrzeit
+      # Einmal für den ganzen Lauf: Sonst springt die Uhr zurück, wenn ein
+      # Probelauf über Mitternacht geht
+      - name: Um wie viele Tage die Uhr vorgeht
+        id: rechnen
         env:
-          DW_KEY: ${{ secrets.DW_KEY }}
-          SILVESTER_JETZT: ${{ inputs.test_uhrzeit }}
-        run: Rscript aktualisieren.R
+          PROBE: ${{ inputs.probe }}
+        run: |
+          tage_vor=0
+          if [ "$PROBE" = "true" ]; then
+            heute=$(TZ=Europe/Vienna date +%F)
+            tage_vor=$(( ( $(date -u -d 2026-12-31 +%s) - $(date -u -d "$heute" +%s) ) / 86400 ))
+          fi
+          echo "Uhr geht $tage_vor Tage vor"
+          echo "tage_vor=$tage_vor" >> "$GITHUB_OUTPUT"
 
   live:
-    if: inputs.test_uhrzeit == ''
+    needs: uhr
     runs-on: ubuntu-latest
     # Ein Job darf höchstens sechs Stunden laufen. Sieben nacheinander
     # reichen 40 Stunden, also auch bei einem Start am Vorabend.
@@ -59,9 +67,11 @@ jobs:
       - name: Jede Minute Stand rechnen und Karte nachziehen
         env:
           DW_KEY: ${{ secrets.DW_KEY }}
+          SILVESTER_TAGE_VOR: ${{ needs.uhr.outputs.tage_vor }}
         run: |
           ende=$(( $(date +%s) + 340 * 60 ))
-          schluss=$(date -d "$SCHLUSS" +%s)
+          # Im Probelauf endet alles um so viele Tage früher
+          schluss=$(( $(date -d "$SCHLUSS" +%s) - SILVESTER_TAGE_VOR * 86400 ))
           while [ "$(date +%s)" -lt "$ende" ] && [ "$(date +%s)" -lt "$schluss" ]; do
             Rscript aktualisieren.R || echo "Lauf fehlgeschlagen, nächster Versuch in einer Minute"
             sleep 60
