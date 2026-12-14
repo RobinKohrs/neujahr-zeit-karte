@@ -82,7 +82,7 @@ Zahlen stammen aus dem letzten Lauf (14. 12. 2026). Woher Angaben aus Quellen ko
 | **Starten** | `Rscript analysis/03_status.R`, zum Testen mit `SILVESTER_JETZT="2026-12-31 18:20"` (feste Uhrzeit in UTC) oder `SILVESTER_TAGE_VOR=17` (Uhr läuft, um 17 Tage vorgestellt; so testet auch die Action mit `-f probe=true`) |
 | **Liest** | `output/flaechen.csv` und `output/gruppen.csv` aus S1 |
 | **Schreibt** | `output/live/daten.tsv` (295 Zeilen), `output/live/anmerkung.txt` |
-| **Rechnet** | Minuten seit Mitternacht je Fläche ([`:30`](analysis/03_status.R#L30)): ab 0 „Schon 2027“, davor „Noch 2026“. Die Anmerkung nennt die letzte und die nächste Gruppe. Beide Dateien hängen nur vom Stand ab, nicht von der Minute. |
+| **Rechnet** | Minuten seit Mitternacht je Fläche ([`:36`](analysis/03_status.R#L36)): ab 0 „Schon 2027“, davor „Noch 2026“. Die Anmerkung nennt die letzte und die nächste Gruppe. Beide Dateien hängen nur vom Stand ab, nicht von der Minute. |
 | **Annahmen** | keine |
 | **Zuletzt gelaufen** | 14. 12. 2026 (echte Uhrzeit, überall noch 2026) |
 

@@ -83,7 +83,7 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 | **Fundstelle** | [`expectedZoneOverlaps.json`](https://github.com/evansiroky/timezone-boundary-builder/blob/2026f/expectedZoneOverlaps.json) im timezone-boundary-builder, Eintrag `Asia/Shanghai-Asia/Urumqi` |
 | **Schnappschuss** | [`quellen/2026-12-14_timezone-boundary-builder_expectedZoneOverlaps.json`](quellen/2026-12-14_timezone-boundary-builder_expectedZoneOverlaps.json) |
 | **Abgerufen** | 14. 12. 2026 |
-| **Im Code** | [`analysis/01_zeitzonen_holen.R:88`](analysis/01_zeitzonen_holen.R#L88), Methodik in [`analysis/03_status.R:54`](analysis/03_status.R#L54) |
+| **Im Code** | [`analysis/01_zeitzonen_holen.R:88`](analysis/01_zeitzonen_holen.R#L88), Methodik in [`analysis/03_status.R:59`](analysis/03_status.R#L59) |
 | **Was wir daraus machen** | ⚠️ Die Zone `Asia/Urumqi` (UTC+6) liegt deckungsgleich unter `Asia/Shanghai` (UTC+8). Die Karte zeigt die offizielle Pekinger Zeit und lässt `Asia/Urumqi` weg. Die Methodik unter der Karte nennt die Xinjiang-Zeit. Die übrigen Überlappungen der Liste sind umstrittene Grenzstreifen, meist zwischen Zonen mit derselben Uhrzeit; auf der Weltkarte sind sie nicht zu sehen. |
 
 </details>
