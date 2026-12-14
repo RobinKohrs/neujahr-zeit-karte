@@ -13,7 +13,7 @@ Das neue Jahr beginnt zu 37 Zeitpunkten, von Kiribati (Silvester, 11 Uhr Wiener 
 - **Schon 2027**, in Veilchen (`#655384` aus der Palette)
 - **Noch 2026**, fast weiß
 
-Zwölf Überschriften begleiten die Nacht, von „Als Erstes ist Kiribati um 11 Uhr Wiener Zeit dran“ bis „Nach 25 Stunden ist überall 2027“. Die Anmerkung unter der Karte nennt, wo zuletzt Mitternacht war und wo als Nächstes. Der Tooltip nennt das Land, seit wann dort 2027 ist oder bis wann noch 2026 („Schon 2027 seit Silvester, 15 Uhr Wiener Zeit“), den Abstand zu UTC und bei Ländern mit mehreren Zeitzonen, wie viele es sind.
+Zwölf Überschriften begleiten die Nacht, von „Als Erstes ist Kiribati um 11 Uhr Wiener Zeit dran“ bis „Nach 25 Stunden ist überall 2027“. Die Anmerkung unter der Karte nennt, wo zuletzt Mitternacht war und wo als Nächstes. Der Tooltip nennt das Land, wann dort der Jahreswechsel ist („31. Dezember, 15 Uhr Wiener Zeit“), den Abstand zu UTC und bei Ländern mit mehreren Zeitzonen, wie viele es sind.
 
 ## Überschriften
 

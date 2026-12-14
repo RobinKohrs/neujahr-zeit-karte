@@ -81,8 +81,8 @@ je_status <- function(schon, noch) {
 tooltip_body <- paste0(
   '<span style="background:', je_status(farbe_schon, farbe_noch),
   ";color:", je_status(ressort$schrift_auf_highlight, ressort$schrift),
-  ';font-weight:700;padding:1px 6px;border-radius:3px">{{ status }}</span> ',
-  je_status("seit", "bis"), " {{ wann }} Wiener Zeit<br>",
+  ';font-weight:700;padding:1px 6px;border-radius:3px">{{ status }}</span><br>',
+  '<span style="color:#666">Jahreswechsel</span> {{ wann }} Wiener Zeit<br>',
   '<span style="color:#666">Zeitzone</span> {{ utc }}',
   # Bei Ländern mit nur einer Zeitzone ist "teil" leer, die Zeile fällt weg
   '<span style="display:block;color:#666">{{ teil }}</span>'

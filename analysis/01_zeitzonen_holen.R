@@ -167,13 +167,13 @@ stunde_wien <- as.integer(format(gruppen$mitternacht_utc, "%H", tz = "Europe/Vie
 minute_wien <- format(gruppen$mitternacht_utc, "%M", tz = "Europe/Vienna")
 tag_wien <- format(gruppen$mitternacht_utc, "%d", tz = "Europe/Vienna")
 
-# Mitternacht in Wien heißt "Silvester, 24 Uhr", nicht "Neujahr, 0 Uhr"
+# Mitternacht in Wien heißt "31. Dezember, 24 Uhr", nicht "1. Jänner, 0 Uhr"
 mitternacht_wien <- stunde_wien == 0 & minute_wien == "00"
 stunde_wien[mitternacht_wien] <- 24
 tag_wien[mitternacht_wien] <- "31"
 
 gruppen$uhrzeit_wien <- if_else(minute_wien == "00", paste(stunde_wien, "Uhr"), paste0(stunde_wien, ".", minute_wien, " Uhr"))
-gruppen$tag_wien <- if_else(tag_wien == "31", "Silvester", "Neujahr")
+gruppen$tag_wien <- if_else(tag_wien == "31", "31. Dezember", "1. Jänner")
 
 gruppen <- gruppen |>
   arrange(mitternacht_utc) |>
