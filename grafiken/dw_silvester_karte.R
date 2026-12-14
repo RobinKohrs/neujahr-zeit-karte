@@ -17,8 +17,8 @@ dw_dir <- 467997
 
 ressort <- ressorts$panorama
 farbe_noch <- ressort$kontext
-farbe_schon <- skalen$schiefer_stufen[3]
-farbe_gerade <- skalen$schiefer_stufen[6]
+# Veilchen statt Schiefer: die Gegenfarbe zum grünen Grund, 4,2:1
+farbe_schon <- farben[["veilchen"]]
 
 
 # Lesen ----
@@ -56,24 +56,18 @@ feld <- function(farbe, text) {
 intro <- paste0(
   "Zeitzonen der Welt in der Silvesternacht, laufend aktualisiert. Uhrzeiten nach Wiener Zeit",
   "<br>",
-  feld(farbe_gerade, "Gerade Mitternacht"),
   feld(farbe_schon, "Schon 2027"),
   feld(farbe_noch, "Noch 2026")
 )
 
-# Status als Pille in der Farbe der Fläche. Je Farbe ein eigener Ausdruck,
-# nur einer davon liefert etwas.
-je_status <- function(gerade, schon, noch) {
-  paste0(
-    "{{ status == 'Gerade Mitternacht' ? '", gerade, "' : '' }}",
-    "{{ status == 'Schon 2027' ? '", schon, "' : '' }}",
-    "{{ status == 'Noch 2026' ? '", noch, "' : '' }}"
-  )
+# Status als Pille in der Farbe der Fläche
+je_status <- function(schon, noch) {
+  paste0("{{ status == 'Schon 2027' ? '", schon, "' : '", noch, "' }}")
 }
 
 tooltip_body <- paste0(
-  '<span style="background:', je_status(farbe_gerade, farbe_schon, farbe_noch),
-  ";color:", je_status(ressort$schrift_auf_highlight, ressort$schrift, ressort$schrift),
+  '<span style="background:', je_status(farbe_schon, farbe_noch),
+  ";color:", je_status(ressort$schrift_auf_highlight, ressort$schrift),
   ';font-weight:700;padding:1px 6px;border-radius:3px">{{ status }}</span><br>',
   '<span style="color:#666">Mitternacht</span> {{ wann }}<br>',
   '<span style="color:#666">Zeitzone</span> {{ utc }}',
@@ -98,11 +92,10 @@ stil <- c(basiskarte_einstellungen, list(
   zoomable = TRUE,
   colorscale = list(
     map = list(
-      `Gerade Mitternacht` = farbe_gerade,
       `Schon 2027` = farbe_schon,
       `Noch 2026` = farbe_noch
     ),
-    categoryOrder = list("Gerade Mitternacht", "Schon 2027", "Noch 2026")
+    categoryOrder = list("Schon 2027", "Noch 2026")
   ),
   legends = list(color = list(enabled = FALSE)),
   tooltip = dw_tooltip(title = "{{ land }}", body = tooltip_body, sticky = TRUE)
@@ -141,8 +134,8 @@ chart_id <- dw_create_or_update(
   metadata = metadata,
   theme = "der-standard-panorama",
   # Titel und Untertitel nur beim Anlegen, danach gilt der Editor.
-  # Titel aus dem Skript neu schicken: DW_TITEL=1
-  keep_edits = TRUE,
+  # Titel aus dem Skript neu schicken: DW_TITEL=1, Titel und Untertitel: DW_TEXTE=1
+  keep_edits = Sys.getenv("DW_TEXTE") != "1",
   publish = FALSE,
   api_key = api_key,
   script = "grafiken/dw_silvester_karte.R"

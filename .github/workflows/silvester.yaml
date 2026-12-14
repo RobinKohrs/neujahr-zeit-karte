@@ -24,9 +24,8 @@ permissions:
 env:
   # https://app.datawrapper.de/chart/LFsIF/
   CHART_ID: LFsIF
-  # Amerikanisch-Samoa feiert als Letztes um 11 Uhr UTC. Eine Stunde später
-  # ist es nicht mehr "Gerade Mitternacht", dann steht der Endstand.
-  SCHLUSS: '2027-01-01T12:05:00Z'
+  # Amerikanisch-Samoa feiert als Letztes um 11 Uhr UTC, danach steht der Endstand
+  SCHLUSS: '2027-01-01T11:05:00Z'
   LC_ALL: C.UTF-8
 
 jobs:

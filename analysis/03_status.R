@@ -37,7 +37,6 @@ minuten_flaeche <- minuten_seit(flaechen$mitternacht_utc)
 
 flaechen$status <- "Noch 2026"
 flaechen$status[minuten_flaeche >= 0] <- "Schon 2027"
-flaechen$status[minuten_flaeche >= 0 & minuten_flaeche < 60] <- "Gerade Mitternacht"
 
 # Anmerkung unter der Karte: wer zuletzt dran war, wer als Nächstes kommt.
 # gruppen.csv ist nach Mitternacht sortiert.

@@ -82,8 +82,8 @@ Zahlen stammen aus dem letzten Lauf (14. 12. 2026). Woher Angaben aus Quellen ko
 | **Starten** | `Rscript analysis/03_status.R`, zum Testen mit `SILVESTER_JETZT="2026-12-31 18:20"` (feste Uhrzeit in UTC) oder `SILVESTER_TAGE_VOR=17` (Uhr läuft, um 17 Tage vorgestellt; so testet auch die Action mit `-f probe=true`) |
 | **Liest** | `output/flaechen.csv` und `output/gruppen.csv` aus S1 |
 | **Schreibt** | `output/live/daten.tsv` (295 Zeilen), `output/live/anmerkung.txt` |
-| **Rechnet** | Minuten seit Mitternacht je Fläche ([`:30`](analysis/03_status.R#L30)): ab 0 „Schon 2027“, in den ersten 60 Minuten „Gerade Mitternacht“, davor „Noch 2026“. Die Anmerkung nennt die letzte und die nächste Gruppe. Beide Dateien hängen nur vom Stand ab, nicht von der Minute. |
-| **Annahmen** | ⚠️ „Gerade Mitternacht“ heißt: in der letzten Stunde. Weil zwischen zwei Gruppen höchstens eine Stunde liegt, ist immer mindestens eine Fläche so markiert, von 11 Uhr Silvester bis 13 Uhr Neujahr. |
+| **Rechnet** | Minuten seit Mitternacht je Fläche ([`:30`](analysis/03_status.R#L30)): ab 0 „Schon 2027“, davor „Noch 2026“. Die Anmerkung nennt die letzte und die nächste Gruppe. Beide Dateien hängen nur vom Stand ab, nicht von der Minute. |
+| **Annahmen** | keine |
 | **Zuletzt gelaufen** | 14. 12. 2026 (echte Uhrzeit, überall noch 2026) |
 
 </details>
@@ -101,7 +101,7 @@ Zahlen stammen aus dem letzten Lauf (14. 12. 2026). Woher Angaben aus Quellen ko
 | **Liest** | `output/live/daten.tsv` und `output/live/anmerkung.txt` aus S3, `output/basiskarte.topojson` aus S2 |
 | **Schreibt** | Datawrapper LFsIF im Ordner 467997, nicht veröffentlicht |
 | **Rechnet** | nichts; Farben aus der Palette (Panorama), Legende von Hand im Untertitel, weil die eingebaute nur Farben zeigt, die gerade vorkommen. |
-| **Annahmen** | ⚠️ Farben: Noch 2026 `#f3f6f8`, Schon 2027 `#92a7bf`, Gerade Mitternacht `#2e445c` (Schiefer in Stufen, Vorschlag aus der Palette). |
+| **Annahmen** | ⚠️ Farben: Schon 2027 in Veilchen `#655384` statt des Panorama-Highlights Schiefer, weil Violett die Gegenfarbe zum grünen Grund ist (4,2:1); Noch 2026 `#f3f6f8`. Beide fest in der Palette. Titel und Untertitel neu schicken: `DW_TEXTE=1`. |
 | **Zuletzt gelaufen** | 14. 12. 2026 |
 
 </details>
