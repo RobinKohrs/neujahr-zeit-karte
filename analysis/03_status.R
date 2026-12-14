@@ -50,7 +50,7 @@ methodik <- paste0(
   "Je Fläche die Zeitzonen, in denen das neue Jahr im selben Moment beginnt, ",
   "samt Sommerzeit auf der Südhalbkugel. Grundlage sind die IANA-Zeitzonendatenbank ",
   "und die Grenzen des Projekts timezone-boundary-builder (Stand 2026f). ",
-  "In Xinjiang gilt offiziell die Pekinger Zeit, viele Menschen vor Ort leben nach der ",
+  "In Xinjiang gilt offiziell die Pekinger Zeit, manche Menschen vor Ort nutzen die ",
   "Xinjiang-Zeit zwei Stunden später; die Karte zeigt die offizielle Zeit. ",
   "Die Antarktis fehlt.</details>"
 )
