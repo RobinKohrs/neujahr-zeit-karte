@@ -1,6 +1,6 @@
-# Basiskarte für Datawrapper: je Gruppe eine Fläche, vereinfacht auf
+# Basiskarte für Datawrapper: je Land und Gruppe eine Fläche, vereinfacht auf
 # TopoJSON unter 2 MB (Grenze für eigene Basiskarten in Datawrapper).
-# Liest data_raw/zonen_gruppen.geojson (aus analysis/01_zeitzonen_holen.R,
+# Liest data_raw/zonen_flaechen.geojson (aus analysis/01_zeitzonen_holen.R,
 # nicht eingecheckt), schreibt output/basiskarte.topojson.
 # Braucht mapshaper: npm install -g mapshaper
 #
@@ -9,7 +9,7 @@
 # Aufbereiten ----
 
 system2("mapshaper-xl", c(
-  "data_raw/zonen_gruppen.geojson",
+  "data_raw/zonen_flaechen.geojson",
   # Unter diesem Namen sucht Datawrapper die Flächen
   "name=regions",
   # Südlich von 60 Grad liegen nur noch Ansprüche auf die Antarktis

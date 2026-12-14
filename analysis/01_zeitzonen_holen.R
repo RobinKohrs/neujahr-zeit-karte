@@ -1,8 +1,9 @@
 # Wann beginnt 2027 in jeder Zeitzone?
 # Holt die Grenzen der Zeitzonen, rechnet je Zone den Zeitpunkt von
 # Mitternacht und fasst Zonen mit demselben Zeitpunkt zu Gruppen zusammen.
-# Schreibt output/zonen.csv, output/gruppen.csv und
-# data_raw/zonen_gruppen.geojson (Vorstufe für analysis/02_basiskarte.R).
+# Auf der Karte ist jedes Land je Gruppe eine eigene Fläche.
+# Schreibt output/zonen.csv, output/gruppen.csv, output/flaechen.csv und
+# data_raw/zonen_flaechen.geojson (Vorstufe für analysis/02_basiskarte.R).
 #
 # Starten mit: LC_ALL=en_US.UTF-8 Rscript analysis/01_zeitzonen_holen.R
 
@@ -45,7 +46,7 @@ zone_tab <- read.delim(
 )
 
 # Natural Earth, bewohnte Orte 1:10 Mio. (QUELLEN.md Q3). Nur, um die Länder
-# im Tooltip danach zu ordnen, wie viele Menschen in der Zone leben.
+# in der Anmerkung danach zu ordnen, wie viele Menschen in der Zone leben.
 # Nicht eingecheckt: lädt beim ersten Lauf.
 if (file.exists("data_raw/ne_10m_populated_places.gpkg")) {
   orte <- st_read("data_raw/ne_10m_populated_places.gpkg", quiet = TRUE)
@@ -125,14 +126,14 @@ laender <- tabelle |>
   group_by(gruppe, land_code, land) |>
   summarise(einwohner = sum(einwohner), .groups = "drop")
 
-# Länder mit Zonen in mehreren Gruppen heißen im Tooltip "teilweise"
+# Länder mit Zonen in mehreren Gruppen heißen in der Anmerkung "teilweise"
 laender <- laender |>
   group_by(land_code) |>
   mutate(gruppen_des_landes = n()) |>
   ungroup()
 laender$name <- if_else(laender$gruppen_des_landes > 1, paste0(laender$land, " (teilweise)"), laender$land)
 
-# Im Tooltip die fünf Länder, deren Orte in dieser Gruppe die meisten
+# In der Anmerkung die fünf Länder, deren Orte in dieser Gruppe die meisten
 # Einwohner haben. Der Rest als Zahl.
 laender <- arrange(laender, gruppe, desc(einwohner), land)
 
@@ -178,6 +179,22 @@ gruppen <- gruppen |>
   arrange(mitternacht_utc) |>
   select(id = gruppe, mitternacht_utc, utc, tag_wien, uhrzeit_wien, anzahl_laender, laender)
 
+# Flächen der Karte: jedes Land je Gruppe. Russland zerfällt so in elf
+# Flächen, Österreich bleibt eine.
+flaechen <- mutate(laender, id = paste0(land_code, "_", gruppe))
+
+# Links eine Zeile je Land und Gruppe, rechts eine je Gruppe
+flaechen <- left_join(flaechen, gruppen, by = c("gruppe" = "id"), relationship = "many-to-one")
+
+flaechen$wann <- paste0(flaechen$tag_wien, ", ", flaechen$uhrzeit_wien)
+flaechen$teil <- if_else(
+  flaechen$gruppen_des_landes > 1,
+  paste("Eine von", flaechen$gruppen_des_landes, "Zeitzonen des Landes"),
+  ""
+)
+
+zonen$flaeche <- paste0(zonen$land_code, "_", zonen$gruppe)
+
 
 # Ausgeben ----
 
@@ -191,10 +208,18 @@ write_csv(
   "output/gruppen.csv"
 )
 
+write_csv(
+  mutate(
+    select(flaechen, id, mitternacht_utc, land, wann, utc, teil),
+    mitternacht_utc = format(mitternacht_utc, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+  ),
+  "output/flaechen.csv"
+)
+
 # Volle Auflösung, 200 MB: nur Zwischenschritt, nicht eingecheckt
 st_write(
-  select(zonen, id = gruppe),
-  "data_raw/zonen_gruppen.geojson",
+  select(zonen, id = flaeche),
+  "data_raw/zonen_flaechen.geojson",
   delete_dsn = TRUE,
   quiet = TRUE
 )

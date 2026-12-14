@@ -76,7 +76,9 @@ tooltip_body <- paste0(
   ";color:", je_status(ressort$schrift_auf_highlight, ressort$schrift, ressort$schrift),
   ';font-weight:700;padding:1px 6px;border-radius:3px">{{ status }}</span><br>',
   '<span style="color:#666">Mitternacht</span> {{ wann }}<br>',
-  '<span style="color:#666">Zeitzone</span> {{ utc }}'
+  '<span style="color:#666">Zeitzone</span> {{ utc }}',
+  # Bei Ländern mit nur einer Zeitzone ist "teil" leer, die Zeile fällt weg
+  '<span style="display:block;color:#666">{{ teil }}</span>'
 )
 
 basiskarte_einstellungen <- list(
@@ -103,7 +105,7 @@ stil <- c(basiskarte_einstellungen, list(
     categoryOrder = list("Gerade Mitternacht", "Schon 2027", "Noch 2026")
   ),
   legends = list(color = list(enabled = FALSE)),
-  tooltip = dw_tooltip(title = "{{ laender }}", body = tooltip_body, sticky = TRUE)
+  tooltip = dw_tooltip(title = "{{ land }}", body = tooltip_body, sticky = TRUE)
 ))
 
 metadata <- list(
@@ -112,9 +114,10 @@ metadata <- list(
     `column-format` = list(
       id = list(type = "text"),
       status = list(type = "text"),
+      land = list(type = "text"),
       wann = list(type = "text"),
       utc = list(type = "text"),
-      laender = list(type = "text")
+      teil = list(type = "text")
     )
   )
 )

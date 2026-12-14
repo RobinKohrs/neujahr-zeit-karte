@@ -7,11 +7,13 @@ Stand 14. 12. 2026 · Gegenstück: [Quellen](QUELLEN.md)
 
 ```text
 ├─ analysis/01_zeitzonen_holen.R   Grenzen, zone.tab, Orte  → output/zonen.csv, output/gruppen.csv,
-│                                                              data_raw/zonen_gruppen.geojson
-├─ analysis/02_basiskarte.R        data_raw/zonen_gruppen   → output/basiskarte.topojson
+│                                                              output/flaechen.csv,
+│                                                              data_raw/zonen_flaechen.geojson
+├─ analysis/02_basiskarte.R        data_raw/zonen_flaechen  → output/basiskarte.topojson
 ├─ grafiken/dw_silvester_karte.R   output/                  → Datawrapper LFsIF (einmal)
 └─ aktualisieren.R                 zu Silvester jede Minute
-   ├─ analysis/03_status.R         output/gruppen.csv       → output/live/daten.tsv, anmerkung.txt
+   ├─ analysis/03_status.R         output/flaechen.csv,     → output/live/daten.tsv, anmerkung.txt
+   │                               output/gruppen.csv
    └─ grafiken/dw_aktualisieren.sh output/live/             → Datawrapper LFsIF
 ```
 
@@ -40,10 +42,10 @@ Zahlen stammen aus dem letzten Lauf (14. 12. 2026). Woher Angaben aus Quellen ko
 |:--|:--|
 | **Starten** | `LC_ALL=en_US.UTF-8 Rscript analysis/01_zeitzonen_holen.R` |
 | **Liest** | `data_raw/timezones.geojson.zip` ([Q1](QUELLEN.md#q1), lädt beim ersten Lauf), `quellen/2026-12-14_iana_zone.tab` ([Q2](QUELLEN.md#q2)), `data_raw/ne_10m_populated_places.gpkg` ([Q3](QUELLEN.md#q3), lädt beim ersten Lauf) |
-| **Schreibt** | `output/zonen.csv` (407 Zonen), `output/gruppen.csv` (37 Gruppen), `data_raw/zonen_gruppen.geojson` (200 MB, nicht eingecheckt) |
-| **Rechnet** | 419 Zonen; raus fallen 10 Zonen der Antarktis, `Etc/UTC` (ebenfalls Antarktis) und `Asia/Urumqi`, bleiben 407. Für jede der Zeitpunkt, an dem dort der 1. Jänner 2027 beginnt ([`:61`](analysis/01_zeitzonen_holen.R#L61)). Zonen mit demselben Zeitpunkt sind eine Gruppe. Je Gruppe die Länder, geordnet nach den Einwohnern ihrer Orte in dieser Gruppe; im Tooltip die ersten fünf ([`:143`](analysis/01_zeitzonen_holen.R#L143)). |
-| **Verknüpft** | Zonen × zone.tab über `tzid`, erwartet 1:1: 418 beide · 1 nur links (`Etc/UTC`) · 0 nur rechts ([`:77`](analysis/01_zeitzonen_holen.R#L77)). Orte × Zonen mit `st_within`: 7.342 Orte, 7.344 Zeilen heraus (Suchumi und Guajará-Mirim liegen in umstrittenen Streifen zweier Zonen), 24 ohne Zone, meist Forschungsstationen in der Antarktis ([`:92`](analysis/01_zeitzonen_holen.R#L92)). Zonen × Einwohner je Zone über `tzid`, erwartet 1:1: 357 beide · 50 nur links (Zonen ohne Ort im Datensatz, Einwohner 0) · 0 nur rechts ([`:101`](analysis/01_zeitzonen_holen.R#L101)). |
-| **Annahmen** | ⚠️ Antarktis weggelassen. ⚠️ Xinjiang in Pekinger Zeit ([Q4](QUELLEN.md#q4)). ⚠️ Reihenfolge im Tooltip nach Einwohnern der Städte ([Q3](QUELLEN.md#q3)). ⚠️ Mitternacht in Wien heißt „Silvester, 24 Uhr“. |
+| **Schreibt** | `output/zonen.csv` (407 Zonen), `output/gruppen.csv` (37 Gruppen), `output/flaechen.csv` (295 Flächen), `data_raw/zonen_flaechen.geojson` (200 MB, nicht eingecheckt) |
+| **Rechnet** | 419 Zonen; raus fallen 10 Zonen der Antarktis, `Etc/UTC` (ebenfalls Antarktis) und `Asia/Urumqi`, bleiben 407. Für jede der Zeitpunkt, an dem dort der 1. Jänner 2027 beginnt ([`:62`](analysis/01_zeitzonen_holen.R#L62)). Zonen mit demselben Zeitpunkt sind eine Gruppe. Je Gruppe die Länder, geordnet nach den Einwohnern ihrer Orte in dieser Gruppe; in der Anmerkung die ersten fünf ([`:144`](analysis/01_zeitzonen_holen.R#L144)). Jedes Land je Gruppe ist eine Fläche der Karte: 295, davon 70 in 21 Ländern mit mehreren Zeitzonen, etwa Russland mit 11 ([`:184`](analysis/01_zeitzonen_holen.R#L184)). |
+| **Verknüpft** | Zonen × zone.tab über `tzid`, erwartet 1:1: 418 beide · 1 nur links (`Etc/UTC`) · 0 nur rechts ([`:78`](analysis/01_zeitzonen_holen.R#L78)). Orte × Zonen mit `st_within`: 7.342 Orte, 7.344 Zeilen heraus (Suchumi und Guajará-Mirim liegen in umstrittenen Streifen zweier Zonen), 24 ohne Zone, meist Forschungsstationen in der Antarktis ([`:93`](analysis/01_zeitzonen_holen.R#L93)). Zonen × Einwohner je Zone über `tzid`, erwartet 1:1: 357 beide · 50 nur links (Zonen ohne Ort im Datensatz, Einwohner 0) · 0 nur rechts ([`:102`](analysis/01_zeitzonen_holen.R#L102)). Flächen × Gruppen über `gruppe`, erwartet n:1: 295 beide · 0 nur links · 0 nur rechts ([`:187`](analysis/01_zeitzonen_holen.R#L187)). |
+| **Annahmen** | ⚠️ Antarktis weggelassen. ⚠️ Xinjiang in Pekinger Zeit ([Q4](QUELLEN.md#q4)). ⚠️ Reihenfolge in der Anmerkung nach Einwohnern der Städte ([Q3](QUELLEN.md#q3)). ⚠️ Mitternacht in Wien heißt „Silvester, 24 Uhr“. |
 | **Quellen** | [Q1](QUELLEN.md#q1) Grenzen · [Q2](QUELLEN.md#q2) Zeitzonendatenbank · [Q3](QUELLEN.md#q3) Orte · [Q4](QUELLEN.md#q4) Xinjiang |
 | **Zuletzt gelaufen** | 14. 12. 2026 |
 
@@ -54,14 +56,14 @@ Zahlen stammen aus dem letzten Lauf (14. 12. 2026). Woher Angaben aus Quellen ko
 <summary><b>S2 · <code>analysis/02_basiskarte.R</code></b> &nbsp;·&nbsp; ✅ gelaufen 14. 12. 2026</summary>
 <br>
 
-> Macht aus den 407 Zonen 37 Flächen, eine je Gruppe, klein genug für Datawrapper.
+> Macht aus den 407 Zonen 295 Flächen, eine je Land und Gruppe, klein genug für Datawrapper.
 
 | | |
 |:--|:--|
 | **Starten** | `Rscript analysis/02_basiskarte.R` (braucht `mapshaper`) |
-| **Liest** | `data_raw/zonen_gruppen.geojson` aus S1 |
-| **Schreibt** | `output/basiskarte.topojson` (37 Flächen, 1,03 MB) |
-| **Rechnet** | Abschneiden südlich von 60 Grad, vereinfachen auf 1 Prozent der Punkte in Equal Earth, verschmelzen nach Gruppe. |
+| **Liest** | `data_raw/zonen_flaechen.geojson` aus S1 |
+| **Schreibt** | `output/basiskarte.topojson` (295 Flächen, 1,33 MB) |
+| **Rechnet** | Abschneiden südlich von 60 Grad, vereinfachen auf 1 Prozent der Punkte in Equal Earth, verschmelzen nach Land und Gruppe. |
 | **Annahmen** | ⚠️ 1 Prozent der Punkte reicht für eine Weltkarte bis 1.200 Pixel Breite. |
 | **Quellen** | [Q5](QUELLEN.md#q5) Basiskarte |
 | **Zuletzt gelaufen** | 14. 12. 2026 |
@@ -78,9 +80,9 @@ Zahlen stammen aus dem letzten Lauf (14. 12. 2026). Woher Angaben aus Quellen ko
 | | |
 |:--|:--|
 | **Starten** | `Rscript analysis/03_status.R`, zum Testen mit `SILVESTER_JETZT="2026-12-31 18:20"` (UTC) |
-| **Liest** | `output/gruppen.csv` aus S1 |
-| **Schreibt** | `output/live/daten.tsv` (37 Zeilen), `output/live/anmerkung.txt` |
-| **Rechnet** | Minuten seit Mitternacht je Gruppe ([`:23`](analysis/03_status.R#L23)): ab 0 „Schon 2027“, in den ersten 60 Minuten „Gerade Mitternacht“, davor „Noch 2026“. Die Anmerkung nennt die letzte und die nächste Gruppe. Beide Dateien hängen nur vom Stand ab, nicht von der Minute. |
+| **Liest** | `output/flaechen.csv` und `output/gruppen.csv` aus S1 |
+| **Schreibt** | `output/live/daten.tsv` (295 Zeilen), `output/live/anmerkung.txt` |
+| **Rechnet** | Minuten seit Mitternacht je Fläche ([`:30`](analysis/03_status.R#L30)): ab 0 „Schon 2027“, in den ersten 60 Minuten „Gerade Mitternacht“, davor „Noch 2026“. Die Anmerkung nennt die letzte und die nächste Gruppe. Beide Dateien hängen nur vom Stand ab, nicht von der Minute. |
 | **Annahmen** | ⚠️ „Gerade Mitternacht“ heißt: in der letzten Stunde. Weil zwischen zwei Gruppen höchstens eine Stunde liegt, ist immer mindestens eine Fläche so markiert, von 11 Uhr Silvester bis 13 Uhr Neujahr. |
 | **Zuletzt gelaufen** | 14. 12. 2026 (echte Uhrzeit, überall noch 2026) |
 

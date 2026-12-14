@@ -8,7 +8,10 @@
 
 # Lesen ----
 
-# aus analysis/01_zeitzonen_holen.R, eine Zeile je Gruppe
+# aus analysis/01_zeitzonen_holen.R, eine Zeile je Fläche der Karte (Land und Gruppe)
+flaechen <- read.csv("output/flaechen.csv", encoding = "UTF-8", colClasses = "character")
+
+# aus analysis/01_zeitzonen_holen.R, eine Zeile je Gruppe, für die Anmerkung
 gruppen <- read.csv("output/gruppen.csv", encoding = "UTF-8")
 
 
@@ -19,19 +22,22 @@ if (nzchar(Sys.getenv("SILVESTER_JETZT"))) {
   jetzt <- as.POSIXct(Sys.getenv("SILVESTER_JETZT"), tz = "UTC")
 }
 
-mitternacht <- as.POSIXct(gruppen$mitternacht_utc, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-minuten_seit_mitternacht <- as.numeric(difftime(jetzt, mitternacht, units = "mins"))
+minuten_seit <- function(mitternacht_utc) {
+  mitternacht <- as.POSIXct(mitternacht_utc, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+  as.numeric(difftime(jetzt, mitternacht, units = "mins"))
+}
 
-gruppen$status <- "Noch 2026"
-gruppen$status[minuten_seit_mitternacht >= 0] <- "Schon 2027"
-gruppen$status[minuten_seit_mitternacht >= 0 & minuten_seit_mitternacht < 60] <- "Gerade Mitternacht"
+minuten_flaeche <- minuten_seit(flaechen$mitternacht_utc)
 
-gruppen$wann <- paste0(gruppen$tag_wien, ", ", gruppen$uhrzeit_wien)
+flaechen$status <- "Noch 2026"
+flaechen$status[minuten_flaeche >= 0] <- "Schon 2027"
+flaechen$status[minuten_flaeche >= 0 & minuten_flaeche < 60] <- "Gerade Mitternacht"
 
 # Anmerkung unter der Karte: wer zuletzt dran war, wer als Nächstes kommt.
 # gruppen.csv ist nach Mitternacht sortiert.
-vorbei <- which(minuten_seit_mitternacht >= 0)
-kommend <- which(minuten_seit_mitternacht < 0)
+minuten_gruppe <- minuten_seit(gruppen$mitternacht_utc)
+vorbei <- which(minuten_gruppe >= 0)
+kommend <- which(minuten_gruppe < 0)
 
 zuletzt <- ""
 if (length(vorbei) > 0) {
@@ -47,8 +53,8 @@ if (length(kommend) > 0) {
 
 methodik <- paste0(
   "<details><summary>Methodik</summary>",
-  "Je Fläche die Zeitzonen, in denen das neue Jahr im selben Moment beginnt, ",
-  "samt Sommerzeit auf der Südhalbkugel. Grundlage sind die IANA-Zeitzonendatenbank ",
+  "Je Fläche ein Land oder der Teil eines Landes, in dem das neue Jahr im selben ",
+  "Moment beginnt, samt Sommerzeit auf der Südhalbkugel. Grundlage sind die IANA-Zeitzonendatenbank ",
   "und die Grenzen des Projekts timezone-boundary-builder (Stand 2026f). ",
   "In Xinjiang gilt offiziell die Pekinger Zeit, manche Menschen vor Ort nutzen die ",
   "Xinjiang-Zeit zwei Stunden später; die Karte zeigt die offizielle Zeit. ",
@@ -60,9 +66,9 @@ methodik <- paste0(
 
 dir.create("output/live", showWarnings = FALSE)
 
-# Tabulator statt Komma: Die Länderlisten enthalten Kommas
+# Tabulator statt Komma: "Silvester, 11 Uhr" enthält ein Komma
 write.table(
-  gruppen[, c("id", "status", "wann", "utc", "laender")],
+  flaechen[, c("id", "status", "land", "wann", "utc", "teil")],
   "output/live/daten.tsv",
   sep = "\t",
   quote = FALSE,
