@@ -3,7 +3,8 @@
 # Ordner: 467997
 #
 # Legt die Karte einmal an und hält Farben, Tooltip und Basiskarte fest.
-# Die Daten zieht zu Silvester die GitHub Action nach (aktualisieren.R).
+# Daten, Titel und Anmerkung zieht zu Silvester die GitHub Action nach
+# (aktualisieren.R), die Titel stehen in titel.csv.
 # Voraussetzung: analysis/01 bis 03 sind gelaufen.
 #
 # Starten mit: LC_ALL=en_US.UTF-8 Rscript grafiken/dw_silvester_karte.R
@@ -19,6 +20,18 @@ ressort <- ressorts$panorama
 farbe_noch <- ressort$kontext
 # Veilchen statt Schiefer: die Gegenfarbe zum grünen Grund, 4,2:1
 farbe_schon <- farben[["veilchen"]]
+
+# Die Action kennt die Palette nicht: Farben für die Pille im Titel als Datei
+write.csv(
+  data.frame(
+    status = c("Schon 2027", "Noch 2026"),
+    farbe = c(farbe_schon, farbe_noch),
+    schrift = c(ressort$schrift_auf_highlight, ressort$schrift)
+  ),
+  "output/farben.csv",
+  row.names = FALSE,
+  fileEncoding = "UTF-8"
+)
 
 
 # Lesen ----
@@ -68,8 +81,8 @@ je_status <- function(schon, noch) {
 tooltip_body <- paste0(
   '<span style="background:', je_status(farbe_schon, farbe_noch),
   ";color:", je_status(ressort$schrift_auf_highlight, ressort$schrift),
-  ';font-weight:700;padding:1px 6px;border-radius:3px">{{ status }}</span><br>',
-  '<span style="color:#666">Mitternacht</span> {{ wann }}<br>',
+  ';font-weight:700;padding:1px 6px;border-radius:3px">{{ status }}</span> ',
+  je_status("seit", "bis"), " {{ wann }} Wiener Zeit<br>",
   '<span style="color:#666">Zeitzone</span> {{ utc }}',
   # Bei Ländern mit nur einer Zeitzone ist "teil" leer, die Zeile fällt weg
   '<span style="display:block;color:#666">{{ teil }}</span>'
@@ -133,8 +146,9 @@ chart_id <- dw_create_or_update(
   visualize = stil,
   metadata = metadata,
   theme = "der-standard-panorama",
-  # Titel und Untertitel nur beim Anlegen, danach gilt der Editor.
-  # Titel aus dem Skript neu schicken: DW_TITEL=1, Titel und Untertitel: DW_TEXTE=1
+  # Titel und Untertitel nur beim Anlegen. Danach setzt die Action den Titel
+  # aus titel.csv, der Untertitel bleibt, wie er im Editor steht.
+  # Aus dem Skript neu schicken: DW_TITEL=1, Titel und Untertitel: DW_TEXTE=1
   keep_edits = Sys.getenv("DW_TEXTE") != "1",
   publish = FALSE,
   api_key = api_key,

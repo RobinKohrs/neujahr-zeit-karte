@@ -8,7 +8,7 @@ source("analysis/03_status.R")
 
 upload <- system2(
   "grafiken/dw_aktualisieren.sh",
-  c(Sys.getenv("CHART_ID"), "output/live/daten.tsv", "output/live/anmerkung.txt")
+  c(Sys.getenv("CHART_ID"), "output/live/daten.tsv", "output/live/anmerkung.txt", "output/live/titel.txt")
 )
 
 # Fehler beim Hochladen an die Action weitergeben

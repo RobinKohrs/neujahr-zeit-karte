@@ -13,13 +13,24 @@ Das neue Jahr beginnt zu 37 Zeitpunkten, von Kiribati (Silvester, 11 Uhr Wiener 
 - **Schon 2027**, in Veilchen (`#655384` aus der Palette)
 - **Noch 2026**, fast weiß
 
-Die Anmerkung unter der Karte nennt, wo zuletzt Mitternacht war und wo als Nächstes. Der Tooltip nennt das Land, die Uhrzeit in Wien, den Abstand zu UTC und bei Ländern mit mehreren Zeitzonen, wie viele es sind.
+Zwölf Überschriften begleiten die Nacht, von „Als Erstes ist Kiribati um 11 Uhr Wiener Zeit dran“ bis „Nach 25 Stunden ist überall 2027“. Die Anmerkung unter der Karte nennt, wo zuletzt Mitternacht war und wo als Nächstes. Der Tooltip nennt das Land, seit wann dort 2027 ist oder bis wann noch 2026 („Schon 2027 seit Silvester, 15 Uhr Wiener Zeit“), den Abstand zu UTC und bei Ländern mit mehreren Zeitzonen, wie viele es sind.
+
+## Überschriften
+
+Die Überschriften stehen in `titel.csv`, eine Zeile je Überschrift:
+
+- `ab`: Wiener Zeit, ab der sie gilt. Vor der ersten Zeit gilt die erste Zeile.
+- `titel`: der Text.
+- `pille`: der Teil des Texts, der hinterlegt wird, genau wie er im Text steht.
+- `status`: welche Kartenfarbe die Pille bekommt, „Schon 2027“ (Veilchen) oder „Noch 2026“ (fast weiß).
+
+Die Action setzt die Überschrift. Was im Editor am Titel geändert wird, überschreibt der nächste Wechsel; Änderungen also in `titel.csv`, dann committen und pushen. Ein laufender Workflow nimmt sie erst beim nächsten Start mit.
 
 ## Wie es läuft
 
 1. `analysis/01_zeitzonen_holen.R` und `analysis/02_basiskarte.R` laufen einmal lokal. Sie rechnen, wann in jeder Zone Mitternacht ist, und bauen die Basiskarte. Ergebnis: `output/gruppen.csv`, `output/flaechen.csv` und `output/basiskarte.topojson`, alle eingecheckt.
-2. `grafiken/dw_silvester_karte.R` legt die Karte einmal an, lokal.
-3. Zu Silvester ruft `.github/workflows/silvester.yaml` jede Minute `aktualisieren.R` auf: `analysis/03_status.R` rechnet den Stand, `grafiken/dw_aktualisieren.sh` lädt ihn hoch. Hochgeladen und veröffentlicht wird nur, wenn sich der Stand geändert hat, also 37-mal in 25 Stunden.
+2. `grafiken/dw_silvester_karte.R` legt die Karte einmal an, lokal. Es schreibt auch `output/farben.csv`, die Kartenfarben aus der Palette für die Pille in der Überschrift, weil die Action die Palette nicht kennt.
+3. Zu Silvester ruft `.github/workflows/silvester.yaml` jede Minute `aktualisieren.R` auf: `analysis/03_status.R` rechnet den Stand und sucht die Überschrift aus, `grafiken/dw_aktualisieren.sh` lädt beides mit der Anmerkung hoch. Hochgeladen und veröffentlicht wird nur, wenn sich Stand oder Überschrift geändert haben, also 37-mal in 25 Stunden: Jede Überschrift wechselt zur selben Minute wie die Karte.
 
 ## Zu Silvester
 
