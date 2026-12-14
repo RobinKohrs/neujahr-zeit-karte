@@ -1,0 +1,68 @@
+name: Silvester live
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_uhrzeit:
+        description: 'Nur zum Testen: so tun, als wäre es diese Uhrzeit in UTC (z. B. 2026-12-31 18:20). Leer lassen für den echten Lauf.'
+        required: false
+        default: ''
+  schedule:
+    # Sicherheitsnetz, falls niemand von Hand startet: 31.12., 4.17 Uhr Wiener
+    # Zeit. GitHub startet geplante Läufe oft Stunden zu spät, darum lieber
+    # am Morgen von Hand: gh workflow run silvester.yaml
+    - cron: '17 3 31 12 *'
+
+# Startet ein zweiter Lauf, wartet er, bis der erste fertig ist
+concurrency:
+  group: silvester-live
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # https://app.datawrapper.de/chart/LFsIF/
+  CHART_ID: LFsIF
+  # Amerikanisch-Samoa feiert als Letztes um 11 Uhr UTC. Eine Stunde später
+  # ist es nicht mehr "Gerade Mitternacht", dann steht der Endstand.
+  SCHLUSS: '2027-01-01T12:05:00Z'
+  LC_ALL: C.UTF-8
+
+jobs:
+  test:
+    if: inputs.test_uhrzeit != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - name: Einmal mit der Testuhrzeit
+        env:
+          DW_KEY: ${{ secrets.DW_KEY }}
+          SILVESTER_JETZT: ${{ inputs.test_uhrzeit }}
+        run: Rscript aktualisieren.R
+
+  live:
+    if: inputs.test_uhrzeit == ''
+    runs-on: ubuntu-latest
+    # Ein Job darf höchstens sechs Stunden laufen. Sieben nacheinander
+    # reichen 40 Stunden, also auch bei einem Start am Vorabend.
+    timeout-minutes: 355
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        teil: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - name: Jede Minute Stand rechnen und Karte nachziehen
+        env:
+          DW_KEY: ${{ secrets.DW_KEY }}
+        run: |
+          ende=$(( $(date +%s) + 340 * 60 ))
+          schluss=$(date -d "$SCHLUSS" +%s)
+          while [ "$(date +%s)" -lt "$ende" ] && [ "$(date +%s)" -lt "$schluss" ]; do
+            Rscript aktualisieren.R || echo "Lauf fehlgeschlagen, nächster Versuch in einer Minute"
+            sleep 60
+          done

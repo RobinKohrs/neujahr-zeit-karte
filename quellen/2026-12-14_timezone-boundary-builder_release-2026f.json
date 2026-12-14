@@ -1,0 +1,104 @@
+{
+  "tag_name": "2026f",
+  "name": "2026f",
+  "published_at": "2026-11-01T03:58:16Z",
+  "html_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f",
+  "body": "### Zone Changes\r\n\r\n* Update to latest OSM data.\r\n* Recalculate timezones since 1970 and timezones since now with most recent timezone database data. Add in temporary hack to code to overcome tzdb's temporary hack for various Canadian zones. ([#217](https://github.com/evansiroky/timezone-boundary-builder/pull/217))",
+  "assets": [
+    {
+      "name": "input-data.zip",
+      "size": 69631461,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/input-data.zip"
+    },
+    {
+      "name": "timezone-names-1970.json",
+      "size": 13962,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezone-names-1970.json"
+    },
+    {
+      "name": "timezone-names-Now.json",
+      "size": 8937,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezone-names-Now.json"
+    },
+    {
+      "name": "timezone-names-with-oceans-1970.json",
+      "size": 14229,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezone-names-with-oceans-1970.json"
+    },
+    {
+      "name": "timezone-names-with-oceans-Now.json",
+      "size": 9228,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezone-names-with-oceans-Now.json"
+    },
+    {
+      "name": "timezone-names-with-oceans.json",
+      "size": 8038,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezone-names-with-oceans.json"
+    },
+    {
+      "name": "timezone-names.json",
+      "size": 7734,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezone-names.json"
+    },
+    {
+      "name": "timezones-1970.geojson.zip",
+      "size": 45615985,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-1970.geojson.zip"
+    },
+    {
+      "name": "timezones-1970.shapefile.zip",
+      "size": 72505808,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-1970.shapefile.zip"
+    },
+    {
+      "name": "timezones-now.geojson.zip",
+      "size": 25009050,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-now.geojson.zip"
+    },
+    {
+      "name": "timezones-now.shapefile.zip",
+      "size": 39112816,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-now.shapefile.zip"
+    },
+    {
+      "name": "timezones-with-oceans-1970.geojson.zip",
+      "size": 48780151,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-with-oceans-1970.geojson.zip"
+    },
+    {
+      "name": "timezones-with-oceans-1970.shapefile.zip",
+      "size": 77208520,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-with-oceans-1970.shapefile.zip"
+    },
+    {
+      "name": "timezones-with-oceans-now.geojson.zip",
+      "size": 26768042,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-with-oceans-now.geojson.zip"
+    },
+    {
+      "name": "timezones-with-oceans-now.shapefile.zip",
+      "size": 41712770,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-with-oceans-now.shapefile.zip"
+    },
+    {
+      "name": "timezones-with-oceans.geojson.zip",
+      "size": 56156331,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-with-oceans.geojson.zip"
+    },
+    {
+      "name": "timezones-with-oceans.shapefile.zip",
+      "size": 89174185,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones-with-oceans.shapefile.zip"
+    },
+    {
+      "name": "timezones.geojson.zip",
+      "size": 52008272,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones.geojson.zip"
+    },
+    {
+      "name": "timezones.shapefile.zip",
+      "size": 82997963,
+      "browser_download_url": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones.shapefile.zip"
+    }
+  ]
+}

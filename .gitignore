@@ -1,0 +1,7 @@
+# Rohdaten sind groß und lassen sich neu laden (analysis/01_zeitzonen_holen.R)
+data_raw/
+# Live-Stand, schreibt analysis/03_status.R bei jedem Lauf neu
+output/live/
+.Rhistory
+.Rproj.user/
+.DS_Store
